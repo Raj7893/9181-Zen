@@ -53,6 +53,17 @@ void drive (double inches, int speedPct = DriveSpeed)
   driveLeft.stop(brake);
   driveRight.stop(brake);
 }
+void claw(bool closed, double Clawsec)
+{
+  if (closed)
+  {
+   clawmotor.spinFor(fwd,Clawsec,seconds);
+  }
+  if (!closed)
+  {
+   clawmotor.spinFor(reverse,Clawsec,seconds);
+  }
+}
 /*---------------------------------------------------------------------------*/
 /*                          Pre-Autonomous Functions                         */
 /*                                                                           */
