@@ -130,25 +130,28 @@ if (Controller1.ButtonL2.pressing())
   //lift
    if (Controller1.ButtonR1.pressing())
   {
-    liftmotors.spin(fwd,100,percent);
+    liftmotors.spin(fwd,100,percent); 
+   // if(liftmotors.position(degrees) >= 920)
+    //{
+      //liftmotors.stop(hold);
+    //}
+   
   }
   else if (Controller1.ButtonR2.pressing())
   {
-    liftmotors.spin(reverse,100 , percent);
+    liftmotors.spin(reverse,100 , percent); 
+    //if(liftmotors.position(degrees) <= -2)
+    //{
+      //liftmotors.stop(hold);
+    //}
   }
   else
   {
     liftmotors.stop(hold);
   }
   // LIFT HARDSTOP
-    if(liftmotors.position(degrees) <= -2)
-    {
-      liftmotors.stop(hold);
-    }
-  if(liftmotors.position(degrees) >= 920)
-    {
-      liftmotors.stop(hold);
-    }
+   
+  
     wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
   }
