@@ -53,6 +53,10 @@ void drive (double inches, int speedPct = DriveSpeed)
   driveLeft.stop(brake);
   driveRight.stop(brake);
 }
+void turn (double deg , int speedPct)
+{
+  
+}
 void claw(bool closed, double Clawsec)
 {
   if (closed)
@@ -63,6 +67,17 @@ void claw(bool closed, double Clawsec)
   {
    clawmotor.spinFor(reverse,Clawsec,seconds);
   }
+}
+void lift(bool Up ,double LiftSec)
+{
+ if (Up)
+ {
+  liftmotors.spinFor(fwd,LiftSec,seconds);
+ }
+ if (!Up)
+ {
+  liftmotors.spinFor(reverse,LiftSec, sec);
+ }
 }
 /*---------------------------------------------------------------------------*/
 /*                          Pre-Autonomous Functions                         */
