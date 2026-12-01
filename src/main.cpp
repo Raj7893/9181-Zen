@@ -8,6 +8,7 @@
 /*----------------------------------------------------------------------------*/
 
 #include "vex.h"
+#include <cmath>
 
 using namespace vex;
 
@@ -32,6 +33,10 @@ motor leflift = motor(PORT6,ratio18_1,false);
 motor rightLift = motor(PORT7,ratio18_1,true);
 motor_group liftmotors = motor_group(leflift,rightLift);
 
+inertial inertial1 = inertial(PORT17);
+
+brain Brain;
+
 
 const double wheelDiameter = 3.25;
 const double GearRatio = 1.25;
@@ -53,10 +58,27 @@ void drive (double inches, int speedPct = DriveSpeed)
   driveLeft.stop(brake);
   driveRight.stop(brake);
 }
+
 void turn (double deg , int speedPct = turnSpeed)
 {
+ inertial1.setRotation(0,degrees);
+ driveLeft.setVelocity(speedPct,percent);
+ driveRight.setVelocity(speedPct,percent);
+
+ double currentHeading = 0;
+ double error = std::abs(deg - currentHeading);
+ while (error > 5) {
+  currentHeading = inertial1.heading(degrees);
+  error = std::abs(deg - currentHeading);
+  driveLeft.spin(fwd);
+  driveRight.spin(reverse);
+  Brain.Screen.print(inertial1.heading(degrees));
+
+ }
+
 
 }
+
 void claw(bool closed, double Clawsec)
 {
   if (closed)
@@ -93,6 +115,7 @@ void pre_auton(void) {
 
   // All activities that occur before the competition starts
   // Example: clearing encoders, setting servo positions, ...
+  inertial1.calibrate(2);
 }
 
 /*---------------------------------------------------------------------------*/
@@ -109,14 +132,18 @@ void autonomous(void) {
   //Auto Test 
   drive(10); 
   claw(true,5);
+  wait(1, sec);
   turn(90);
   turn(90);
   turn(-180);
+  wait(1, sec);
   lift(true,2);
+  wait(1, sec);
   drive (-5);
   lift(false,2);
   claw(false,2);
-  drive(-1);
+   wait(1, sec);
+  drive(-5);
   claw(true,1);
   
   
