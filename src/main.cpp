@@ -53,9 +53,9 @@ void drive (double inches, int speedPct = DriveSpeed)
   driveLeft.stop(brake);
   driveRight.stop(brake);
 }
-void turn (double deg , int speedPct)
+void turn (double deg , int speedPct = turnSpeed)
 {
-  
+
 }
 void claw(bool closed, double Clawsec)
 {
@@ -106,9 +106,20 @@ void pre_auton(void) {
 /*---------------------------------------------------------------------------*/
 
 void autonomous(void) {
-  // ..........................................................................
-  // Insert autonomous user code here.
-  // ..........................................................................
+  //Auto Test 
+  drive(10); 
+  claw(true,5);
+  turn(90);
+  turn(90);
+  turn(-180);
+  lift(true,2);
+  drive (-5);
+  lift(false,2);
+  claw(false,2);
+  drive(-1);
+  claw(true,1);
+  
+  
 }
 
 /*---------------------------------------------------------------------------*/
