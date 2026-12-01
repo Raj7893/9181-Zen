@@ -33,7 +33,52 @@ motor rightLift = motor(PORT7,ratio18_1,true);
 motor_group liftmotors = motor_group(leflift,rightLift);
 
 
+const double wheelDiameter = 3.25;
+const double GearRatio = 1.25;
+const double DriveSpeed = 50;
+const double turnSpeed = 40;
 
+
+void drive (double inches, int speedPct = DriveSpeed)
+{
+  double wheelCircumfrence = wheelDiameter * M_PI ; 
+  double MotorDegrees =(inches/wheelCircumfrence) * 360 * GearRatio;
+  
+  driveLeft.setVelocity(speedPct,percent);
+  driveRight.setVelocity(speedPct,percent);
+
+  driveLeft.spinFor(fwd,MotorDegrees,deg,false);
+  driveRight.spinFor(fwd,MotorDegrees,deg, true);
+
+  driveLeft.stop(brake);
+  driveRight.stop(brake);
+}
+void turn (double deg , int speedPct = turnSpeed)
+{
+
+}
+void claw(bool closed, double Clawsec)
+{
+  if (closed)
+  {
+   clawmotor.spinFor(fwd,Clawsec,seconds);
+  }
+  if (!closed)
+  {
+   clawmotor.spinFor(reverse,Clawsec,seconds);
+  }
+}
+void lift(bool Up ,double LiftSec)
+{
+ if (Up)
+ {
+  liftmotors.spinFor(fwd,LiftSec,seconds);
+ }
+ if (!Up)
+ {
+  liftmotors.spinFor(reverse,LiftSec, sec);
+ }
+}
 /*---------------------------------------------------------------------------*/
 /*                          Pre-Autonomous Functions                         */
 /*                                                                           */
@@ -55,15 +100,26 @@ void pre_auton(void) {
 /*                              Autonomous Task                              */
 /*                                                                           */
 /*  This task is used to control your robot during the autonomous phase of   */
-/*  a VEX Competition.                                                       */
+/*  a VEX Competition.                                                      */
 /*                                                                           */
 /*  You must modify the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
 
 void autonomous(void) {
-  // ..........................................................................
-  // Insert autonomous user code here.
-  // ..........................................................................
+  //Auto Test 
+  drive(10); 
+  claw(true,5);
+  turn(90);
+  turn(90);
+  turn(-180);
+  lift(true,2);
+  drive (-5);
+  lift(false,2);
+  claw(false,2);
+  drive(-1);
+  claw(true,1);
+  
+  
 }
 
 /*---------------------------------------------------------------------------*/
@@ -119,14 +175,15 @@ float RightPow = throttle - turn;
   {
     clawmotor.spin(fwd,100,percent);
   }
+  else if (Controller1.ButtonL2.pressing())
+  {
+    clawmotor.spin(reverse,100,percent);
+  }
   else
   {
     clawmotor.stop(hold);
   }
-if (Controller1.ButtonL2.pressing())
-  {
-    clawmotor.spin(reverse,100,percent);
-  }
+
   //lift
    if (Controller1.ButtonR1.pressing())
   {
