@@ -149,14 +149,15 @@ float RightPow = throttle - turn;
   {
     clawmotor.spin(fwd,100,percent);
   }
+  else if (Controller1.ButtonL2.pressing())
+  {
+    clawmotor.spin(reverse,100,percent);
+  }
   else
   {
     clawmotor.stop(hold);
   }
-if (Controller1.ButtonL2.pressing())
-  {
-    clawmotor.spin(reverse,100,percent);
-  }
+
   //lift
    if (Controller1.ButtonR1.pressing())
   {
