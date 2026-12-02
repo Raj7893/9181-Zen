@@ -61,22 +61,45 @@ void drive (double inches, int speedPct = DriveSpeed)
 
 void turn (double deg , int speedPct = turnSpeed)
 {
- inertial1.setRotation(0,degrees);
- driveLeft.setVelocity(speedPct,percent);
- driveRight.setVelocity(speedPct,percent);
+  
+  driveLeft.setVelocity(speedPct, percent);
+  driveRight.setVelocity(speedPct, percent);
 
- double currentHeading = 0;
- double error = std::abs(deg - currentHeading);
- while (error > 5) {
-  currentHeading = inertial1.heading(degrees);
-  error = std::abs(deg - currentHeading);
-  driveLeft.spin(fwd);
-  driveRight.spin(reverse);
-  Brain.Screen.print(inertial1.heading(degrees));
+  // Spin direction based on target
+  if (deg > 0) 
+  {
+    driveLeft.spin(forward);
+    driveRight.spin(reverse);
+  } 
+  else 
+  {
+    driveLeft.spin(reverse);
+    driveRight.spin(forward);
+  }
 
- }
+ 
+  while (true) 
+  {
+    double currentPos = inertial1.rotation(degrees);
+    
+    
+    double error = deg - currentPos;
+    while (error > 180)  error -= 360;
+    while (error < -180) error += 360;
 
+    // Stop if we are within 2 degrees of the target
+    if (std::abs(error) < 2.0)
+    {
+    driveLeft.stop(brake);
+    driveRight.stop(brake);
+    break;
+    }
 
+    
+    wait(20, msec);
+  }
+  
+  
 }
 
 void claw(bool closed, double Clawsec)
@@ -115,7 +138,12 @@ void pre_auton(void) {
 
   // All activities that occur before the competition starts
   // Example: clearing encoders, setting servo positions, ...
-  inertial1.calibrate(2);
+  inertial1.calibrate();
+  while (inertial1.isCalibrating())
+  {
+    wait(20, msec);
+  }
+  
 }
 
 /*---------------------------------------------------------------------------*/
