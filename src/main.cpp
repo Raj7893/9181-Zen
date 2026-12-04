@@ -1,9 +1,9 @@
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
-/*    Author:       Rajveer                                                     */
+/*    Author:       Rajveer                                                   */
 /*    Created:      11/4/2026, 7:03:22 PM                                     */
-/*    Description:  V5 project                                                */
+/*    Description:  9181Z Zen                                                 */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 
@@ -17,10 +17,10 @@ competition Competition;
 
 // define your global instances of motors and other devices here
 // All driveTrainMotors
-motor DriveFrontLeft = motor(PORT9, ratio6_1, true);
-motor DriveFrontRight = motor(PORT3, ratio6_1, false);
-motor DriveBackLeft = motor(PORT6, ratio6_1, true);
-motor DriveBackRight = motor(PORT4, ratio6_1, false);
+motor DriveFrontLeft = motor(PORT9, ratio6_1, false);
+motor DriveFrontRight = motor(PORT3, ratio6_1, true);
+motor DriveBackLeft = motor(PORT6, ratio6_1, false);
+motor DriveBackRight = motor(PORT4, ratio6_1, true);
 motor test = motor(PORT16, ratio18_1, true);
 // DriveTrain MotorGroups
 motor_group driveLeft = motor_group(DriveBackLeft, DriveFrontLeft);
