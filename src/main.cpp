@@ -39,7 +39,7 @@ brain Brain;
 
 
 const double wheelDiameter = 3.25;
-const double GearRatio = 1.25;
+const double GearRatio = 0.8;
 const double DriveSpeed = 50;
 const double turnSpeed = 40;
 
