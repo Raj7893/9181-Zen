@@ -17,11 +17,11 @@ competition Competition;
 
 // define your global instances of motors and other devices here
 // All driveTrainMotors
-motor DriveFrontLeft = motor(PORT9, ratio6_1, false);
-motor DriveFrontRight = motor(PORT3, ratio6_1, true);
-motor DriveBackLeft = motor(PORT6, ratio6_1, false);
-motor DriveBackRight = motor(PORT4, ratio6_1, true);
-motor test = motor(PORT16, ratio18_1, true);
+motor DriveFrontLeft = motor(PORT19, ratio6_1, true);
+motor DriveFrontRight = motor(PORT11, ratio6_1, false);
+motor DriveBackLeft = motor(PORT9, ratio6_1, true);
+motor DriveBackRight = motor(PORT3, ratio6_1, false);
+
 // DriveTrain MotorGroups
 motor_group driveLeft = motor_group(DriveBackLeft, DriveFrontLeft);
 motor_group driveRight = motor_group(DriveBackRight, DriveFrontRight);
@@ -29,8 +29,8 @@ controller Controller1 = controller(primary);
 //claw
 motor clawmotor = motor (PORT5,ratio18_1,false);
 // lift
-motor leflift = motor(PORT6,ratio18_1,false);
-motor rightLift = motor(PORT7,ratio18_1,true);
+motor leflift = motor(PORT6,ratio6_1,false);
+motor rightLift = motor(PORT7,ratio6_1,true);
 motor_group liftmotors = motor_group(leflift,rightLift);
 
 inertial inertial1 = inertial(PORT17);
@@ -193,7 +193,7 @@ void autonomous(void) {
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
-  float throttle = Controller1.Axis3.value();
+  float throttle = Controller1.Axis3.value()/1.4;
   if (throttle < 5 && throttle > -5)
   {
    throttle = 0;
@@ -204,11 +204,7 @@ void usercontrol(void) {
   {
    turn = 0;
   }
-  if (Controller1.ButtonL2.pressing())
-  {
-    throttle = throttle/2;
-    turn = turn/2;
-  }
+  
 float leftPow = throttle + turn ;
 float RightPow = throttle - turn;
 
@@ -218,12 +214,13 @@ float RightPow = throttle - turn;
     // break the drivetrain so 
    if (leftPow == 0)
    {
-    driveLeft.stop(brake);
+    driveLeft.stop(coast);
 
    }
    if (RightPow == 0)
    {
-    driveRight.stop(brake);
+
+    driveRight.stop(coast);
    }
    // Claw code 
     if (Controller1.ButtonL1.pressing())
@@ -251,7 +248,7 @@ float RightPow = throttle - turn;
   }
   else if (Controller1.ButtonR2.pressing())
   {
-    liftmotors.spin(reverse,100 , percent); 
+    liftmotors.spin(reverse,100, percent); 
     //if(liftmotors.position(degrees) <= -2)
     //{
       //liftmotors.stop(hold);
