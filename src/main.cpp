@@ -29,8 +29,8 @@ controller Controller1 = controller(primary);
 //claw
 motor clawmotor = motor (PORT5,ratio18_1,false);
 // lift
-motor leflift = motor(PORT6,ratio6_1,false);
-motor rightLift = motor(PORT7,ratio6_1,true);
+motor leflift = motor(PORT6,ratio36_1,false);
+motor rightLift = motor(PORT7,ratio36_1,true);
 motor_group liftmotors = motor_group(leflift,rightLift);
 
 inertial inertial1 = inertial(PORT17);
@@ -61,10 +61,8 @@ void drive (double inches, int speedPct = DriveSpeed)
 
 void turn (double deg , int speedPct = turnSpeed)
 {
-  
   driveLeft.setVelocity(speedPct, percent);
   driveRight.setVelocity(speedPct, percent);
-
   // Spin direction based on target
   if (deg > 0) 
   {
@@ -76,13 +74,9 @@ void turn (double deg , int speedPct = turnSpeed)
     driveLeft.spin(reverse);
     driveRight.spin(forward);
   }
-
- 
   while (true) 
   {
     double currentPos = inertial1.rotation(degrees);
-    
-    
     double error = deg - currentPos;
     while (error > 180)  error -= 360;
     while (error < -180) error += 360;
@@ -94,8 +88,6 @@ void turn (double deg , int speedPct = turnSpeed)
     driveRight.stop(brake);
     break;
     }
-
-    
     wait(20, msec);
   }
   
