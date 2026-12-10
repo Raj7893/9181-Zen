@@ -222,6 +222,7 @@ float RightPow = throttle - turn;
   else if (Controller1.ButtonL2.pressing())
   {
     clawmotor.spin(reverse,100,percent);
+    wait(0.7,sec);
   }
   else
   {
