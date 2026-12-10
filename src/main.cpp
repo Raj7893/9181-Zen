@@ -45,7 +45,8 @@ const double turnSpeed = 40;
 
 
 void drive (double inches, int speedPct = DriveSpeed)
-{
+{ 
+  Controller1.Screen.print(inertial1.heading(degrees));
   double wheelCircumfrence = wheelDiameter * M_PI ; 
   double MotorDegrees =(inches/wheelCircumfrence) * 360 * GearRatio;
   
@@ -76,11 +77,11 @@ void turn (double deg , int speedPct = turnSpeed)
   }
   while (true) 
   {
-    double currentPos = inertial1.rotation(degrees);
+    double currentPos = inertial1.heading(degrees);
     double error = deg - currentPos;
     while (error > 180)  error -= 360;
     while (error < -180) error += 360;
-
+    Controller1.Screen.print(inertial1.heading(degrees));
     // Stop if we are within 2 degrees of the target
     if (std::abs(error) < 2.0)
     {
@@ -96,6 +97,7 @@ void turn (double deg , int speedPct = turnSpeed)
 
 void claw(bool closed, double Clawsec)
 {
+  clawmotor.setVelocity(100,percent);
   if (closed)
   {
    clawmotor.spinFor(fwd,Clawsec,seconds);
@@ -107,7 +109,8 @@ void claw(bool closed, double Clawsec)
 }
 void lift(bool Up ,double LiftSec)
 {
- if (Up)
+ liftmotors.setVelocity(100,percent);
+  if (Up)
  {
   liftmotors.spinFor(fwd,LiftSec,seconds);
  }
@@ -150,21 +153,7 @@ void pre_auton(void) {
 
 void autonomous(void) {
   //Auto Test 
-  drive(10); 
-  claw(true,5);
-  wait(1, sec);
-  turn(90);
-  turn(90);
-  turn(-180);
-  wait(1, sec);
-  lift(true,2);
-  wait(1, sec);
-  drive (-5);
-  lift(false,2);
-  claw(false,2);
-   wait(1, sec);
-  drive(-5);
-  claw(true,1);
+  drive(1);
   
   
 }
@@ -185,13 +174,14 @@ void autonomous(void) {
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
-  float throttle = Controller1.Axis3.value()/1.4;
+  Controller1.Screen.print(inertial1.heading(degrees));
+    float throttle = Controller1.Axis3.value()/1.4;
   if (throttle < 5 && throttle > -5)
   {
    throttle = 0;
    
   }
- float turn = Controller1.Axis1.value();
+ float turn = Controller1.Axis1.value()/1.4;
   if (turn < 5 && turn > -5)
   {
    turn = 0;
