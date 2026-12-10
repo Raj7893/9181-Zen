@@ -8,7 +8,7 @@
 /*----------------------------------------------------------------------------*/
 
 #include "vex.h"
-
+#include <cmath>
 using namespace vex;
 
 // A global instance of competition
@@ -95,6 +95,7 @@ void turn (double deg , int speedPct = turnSpeed)
 
 void claw(bool closed, double Clawsec)
 {
+ clawmotor.setVelocity(100,percent);
   if (closed)
   {
    clawmotor.spinFor(fwd,Clawsec,seconds);
@@ -106,7 +107,8 @@ void claw(bool closed, double Clawsec)
 }
 void lift(bool Up ,double LiftSec)
 {
- if (Up)
+ liftmotors.setVelocity(100,percent);
+  if (Up)
  {
   liftmotors.spinFor(fwd,LiftSec,seconds);
  }
@@ -143,21 +145,8 @@ void pre_auton(void) {
 
 void autonomous(void) {
   //Auto Test 
-  drive(10); 
-  claw(true,5);
-  wait(1, sec);
-  turn(90);
-  turn(90);
-  turn(-180);
-  wait(1, sec);
-  lift(true,2);
-  wait(1, sec);
-  drive (-5);
-  lift(false,2);
-  claw(false,2);
-   wait(1, sec);
-  drive(-5);
-  claw(true,1);
+  drive(1); 
+ 
   
   
 }
@@ -178,13 +167,13 @@ void autonomous(void) {
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
-  float throttle = Controller1.Axis3.value()/1.4;
+  float throttle = Controller1.Axis3.value()/2;
   if (throttle < 5 && throttle > -5)
   {
    throttle = 0;
    
   }
- float turn = Controller1.Axis1.value()/1.4;
+ float turn = Controller1.Axis1.value()/2;
   if (turn < 5 && turn > -5)
   {
    turn = 0;
@@ -203,12 +192,12 @@ float RightPow = throttle - turn;
     // break the drivetrain so 
    if (leftPow == 0)
    {
-    driveLeft.stop(brake);
+    driveLeft.stop(coast);
 
    }
    if (RightPow == 0)
    {
-    driveRight.stop(brake);
+    driveRight.stop(coast);
    }
     
 
