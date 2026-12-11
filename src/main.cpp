@@ -82,7 +82,7 @@ void turn (double deg , int speedPct = turnSpeed)
     while (error < -180) error += 360;
 
     // Stop if we are within 2 degrees of the target
-    if (std::abs(error) < 2.0)
+    if (std::abs(error) < 5.0)
     {
     driveLeft.stop(brake);
     driveRight.stop(brake);
@@ -96,6 +96,7 @@ void turn (double deg , int speedPct = turnSpeed)
 
 void claw(bool closed, double Clawsec)
 {
+  clawmotor.setVelocity(100, percent);
   if (closed)
   {
    clawmotor.spinFor(fwd,Clawsec,seconds);
@@ -150,21 +151,7 @@ void pre_auton(void) {
 
 void autonomous(void) {
   //Auto Test 
-  drive(10); 
-  claw(true,5);
-  wait(1, sec);
-  turn(90);
-  turn(90);
-  turn(-180);
-  wait(1, sec);
-  lift(true,2);
-  wait(1, sec);
-  drive (-5);
-  lift(false,2);
-  claw(false,2);
-   wait(1, sec);
-  drive(-5);
-  claw(true,1);
+  drive(1);
   
   
 }
