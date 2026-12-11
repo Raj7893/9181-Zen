@@ -1,15 +1,14 @@
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
-/*    Author:       Rajveer                                                   */
+/*    Author:       rajve                                                     */
 /*    Created:      11/4/2026, 7:03:22 PM                                     */
-/*    Description:  9181Z Zen                                                 */
+/*    Description:  V5 project                                                */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 
 #include "vex.h"
 #include <cmath>
-
 using namespace vex;
 
 // A global instance of competition
@@ -17,10 +16,10 @@ competition Competition;
 
 // define your global instances of motors and other devices here
 // All driveTrainMotors
-motor DriveFrontLeft = motor(PORT19, ratio6_1, true);
-motor DriveFrontRight = motor(PORT11, ratio6_1, false);
-motor DriveBackLeft = motor(PORT9, ratio6_1, true);
-motor DriveBackRight = motor(PORT3, ratio6_1, false);
+motor DriveFrontLeft = motor(PORT9, ratio6_1, true);
+motor DriveFrontRight = motor(PORT3, ratio6_1, false);
+motor DriveBackLeft = motor(PORT6, ratio6_1, true);
+motor DriveBackRight = motor(PORT4, ratio6_1, false);
 
 // DriveTrain MotorGroups
 motor_group driveLeft = motor_group(DriveBackLeft, DriveFrontLeft);
@@ -96,7 +95,6 @@ void turn (double deg , int speedPct = turnSpeed)
 
 void claw(bool closed, double Clawsec)
 {
-  clawmotor.setVelocity(100, percent);
   if (closed)
   {
    clawmotor.spinFor(fwd,Clawsec,seconds);
@@ -108,7 +106,8 @@ void claw(bool closed, double Clawsec)
 }
 void lift(bool Up ,double LiftSec)
 {
- if (Up)
+ liftmotors.setVelocity(100,percent);
+  if (Up)
  {
   liftmotors.spinFor(fwd,LiftSec,seconds);
  }
@@ -131,12 +130,6 @@ void pre_auton(void) {
 
   // All activities that occur before the competition starts
   // Example: clearing encoders, setting servo positions, ...
-  inertial1.calibrate();
-  while (inertial1.isCalibrating())
-  {
-    wait(20, msec);
-  }
-  
 }
 
 /*---------------------------------------------------------------------------*/
@@ -144,14 +137,14 @@ void pre_auton(void) {
 /*                              Autonomous Task                              */
 /*                                                                           */
 /*  This task is used to control your robot during the autonomous phase of   */
-/*  a VEX Competition.                                                      */
+/*  a VEX Competition.                                                       */
 /*                                                                           */
 /*  You must modify the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
 
 void autonomous(void) {
   //Auto Test 
-  drive(1);
+  drive(1); 
   
   
 }
@@ -172,18 +165,22 @@ void autonomous(void) {
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
-  float throttle = Controller1.Axis3.value()/1.4;
+  float throttle = Controller1.Axis3.value()/2;
   if (throttle < 5 && throttle > -5)
   {
    throttle = 0;
    
   }
- float turn = Controller1.Axis1.value();
+ float turn = Controller1.Axis1.value()/2;
   if (turn < 5 && turn > -5)
   {
    turn = 0;
   }
-  
+  if (Controller1.ButtonL2.pressing())
+  {
+    throttle = throttle/2;
+    turn = turn/2;
+  }
 float leftPow = throttle + turn ;
 float RightPow = throttle - turn;
 
@@ -198,52 +195,13 @@ float RightPow = throttle - turn;
    }
    if (RightPow == 0)
    {
-
     driveRight.stop(coast);
    }
-   // Claw code 
-    if (Controller1.ButtonL1.pressing())
-  {
-    clawmotor.spin(fwd,100,percent);
-  }
-  else if (Controller1.ButtonL2.pressing())
-  {
-    clawmotor.spin(reverse,100,percent);
-  }
-  else
-  {
-    clawmotor.stop(hold);
-  }
+    
 
-  //lift
-   if (Controller1.ButtonR1.pressing())
-  {
-    liftmotors.spin(fwd,100,percent); 
-   // if(liftmotors.position(degrees) >= 920)
-    //{
-      //liftmotors.stop(hold);
-    //}
-   
-  }
-  else if (Controller1.ButtonR2.pressing())
-  {
-    liftmotors.spin(reverse,100, percent); 
-    //if(liftmotors.position(degrees) <= -2)
-    //{
-      //liftmotors.stop(hold);
-    //}
-  }
-  else
-  {
-    liftmotors.stop(hold);
-  }
-  // LIFT HARDSTOP
-   
-  
     wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
   }
-  
 }
 
 //
