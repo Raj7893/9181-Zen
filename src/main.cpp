@@ -171,16 +171,12 @@ void usercontrol(void) {
    throttle = 0;
    
   }
- float turn = Controller1.Axis1.value()/2;
+ float turn = Controller1.Axis1.value()/1.8;
   if (turn < 5 && turn > -5)
   {
    turn = 0;
   }
-  if (Controller1.ButtonL2.pressing())
-  {
-    throttle = throttle/2;
-    turn = turn/2;
-  }
+ 
 float leftPow = throttle + turn ;
 float RightPow = throttle - turn;
 
@@ -198,7 +194,42 @@ float RightPow = throttle - turn;
     driveRight.stop(coast);
    }
     
+// Claw code 
+    if (Controller1.ButtonL1.pressing())
+  {
+    clawmotor.spin(fwd,100,percent);
+  }
+  else if (Controller1.ButtonL2.pressing())
+  {
+    clawmotor.spin(reverse,100,percent);
+  }
+  else
+  {
+    clawmotor.stop(hold);
+  }
 
+  //lift
+   if (Controller1.ButtonR1.pressing())
+  {
+    liftmotors.spin(fwd,100,percent); 
+   // if(liftmotors.position(degrees) >= 920)
+    //{
+      //liftmotors.stop(hold);
+    //}
+   
+  }
+  else if (Controller1.ButtonR2.pressing())
+  {
+    liftmotors.spin(reverse,100 , percent); 
+    //if(liftmotors.position(degrees) <= -2)
+    //{
+      //liftmotors.stop(hold);
+    //}
+  }
+  else
+  {
+    liftmotors.stop(hold);
+  }
     wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
   }
